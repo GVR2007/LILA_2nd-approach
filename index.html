@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moringa Water Treatment · Thanichiyam Village</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bark: #2c1f0e;
+    --wood: #5c3d1e;
+    --leaf: #2d6a2d;
+    --leaf-light: #4e9e4e;
+    --leaf-pale: #c8e6c8;
+    --moringa: #7ab648;
+    --moringa-pale: #eaf5d8;
+    --water: #1b6ca8;
+    --water-light: #5aabd4;
+    --water-pale: #d8eef9;
+    --sand-dark: #b5843a;
+    --sand: #d4a85a;
+    --sand-pale: #f5e8cc;
+    --cream: #faf6ef;
+    --off-white: #fdfaf5;
+    --text: #1e140a;
+    --text-mid: #5c4030;
+    --gold: #c8941a;
+    --red-soft: #c0392b;
+    --purple: #7b4fa0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--off-white);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--bark);
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(74,120,30,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 30%, rgba(27,108,168,0.25) 0%, transparent 55%);
+    padding: 72px 40px 88px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 48px;
+    background: var(--off-white);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+
+  .hero-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+
+  .approach-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(122,182,72,0.18);
+    border: 1px solid rgba(122,182,72,0.4);
+    color: #a8d878;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+    font-weight: 500;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.1rem, 5.5vw, 3.8rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.13;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--moringa);
+  }
+
+  .hero-sub {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 580px;
+    margin: 0 auto 44px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .hero-badges {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .hbadge {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.85);
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  .hbadge span {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--moringa);
+    line-height: 1.1;
+  }
+
+  /* ── LAYOUT ── */
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  .sec { padding: 64px 0; }
+
+  .sec-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--moringa);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .sec-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--bark);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .sec-body {
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    max-width: 680px;
+    line-height: 1.85;
+  }
+
+  .rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(44,31,14,0.12), transparent);
+  }
+
+  /* ── SOURCE SPLIT ── */
+  .source-split {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0;
+    margin-top: 36px;
+    align-items: stretch;
+  }
+
+  .src-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px 24px;
+    border: 1.5px solid rgba(44,31,14,0.1);
+    box-shadow: 0 2px 14px rgba(0,0,0,0.05);
+  }
+
+  .src-card .src-ico { font-size: 2.2rem; margin-bottom: 12px; }
+  .src-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--bark);
+    margin-bottom: 8px;
+  }
+
+  .src-card p { font-size: 0.84rem; color: var(--text-mid); line-height: 1.75; }
+
+  .src-card.pond { border-top: 3px solid var(--water); }
+  .src-card.well { border-top: 3px solid var(--sand-dark); }
+
+  .src-or {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 18px;
+  }
+
+  .or-bubble {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--moringa-pale);
+    border: 2px solid var(--moringa);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--leaf);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── FLOW PIPELINE ── */
+  .pipeline {
+    margin-top: 48px;
+    position: relative;
+  }
+
+  .pipe-step {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 0 24px;
+    animation: rise 0.5s ease both;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .pipe-step:nth-child(1)  { animation-delay: 0.04s; }
+  .pipe-step:nth-child(2)  { animation-delay: 0.1s; }
+  .pipe-step:nth-child(3)  { animation-delay: 0.16s; }
+  .pipe-step:nth-child(4)  { animation-delay: 0.22s; }
+  .pipe-step:nth-child(5)  { animation-delay: 0.28s; }
+  .pipe-step:nth-child(6)  { animation-delay: 0.34s; }
+  .pipe-step:nth-child(7)  { animation-delay: 0.40s; }
+  .pipe-step:nth-child(8)  { animation-delay: 0.46s; }
+  .pipe-step:nth-child(9)  { animation-delay: 0.52s; }
+  .pipe-step:nth-child(10) { animation-delay: 0.58s; }
+
+  .ps-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ps-num {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    position: relative;
+    z-index: 1;
+  }
+
+  .ps-connector {
+    width: 2px;
+    flex: 1;
+    min-height: 20px;
+    margin: 5px 0;
+    border-radius: 2px;
+  }
+
+  .pipe-step:last-child .ps-connector { display: none; }
+
+  .ps-right {
+    padding-bottom: 32px;
+  }
+
+  .ps-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ps-tag .new-mark {
+    background: var(--moringa);
+    color: #fff;
+    font-size: 0.6rem;
+    padding: 1px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.1em;
+  }
+
+  .ps-tag .key-mark {
+    background: var(--gold);
+    color: #fff;
+    font-size: 0.6rem;
+    padding: 1px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.1em;
+  }
+
+  .ps-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.18rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+
+  .ps-brief {
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    margin-bottom: 10px;
+    line-height: 1.7;
+  }
+
+  .ps-detail {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 0.82rem;
+    color: var(--text-mid);
+    line-height: 1.75;
+    border-left: 3px solid transparent;
+  }
+
+  .ps-detail ul { padding-left: 16px; }
+  .ps-detail ul li { margin-bottom: 3px; }
+
+  /* Step-specific colors */
+  .c1  { background: linear-gradient(135deg,#1b6ca8,#0e4477); }
+  .c2  { background: linear-gradient(135deg,#5aab2a,#2d6a0a); }
+  .c3  { background: linear-gradient(135deg,#7ab648,#4e8a1a); }
+  .c4  { background: linear-gradient(135deg,#b5843a,#7a5020); }
+  .c5  { background: linear-gradient(135deg,#5aabd4,#2e7da6); }
+  .c6  { background: linear-gradient(135deg,#3a9a50,#1e6030); }
+  .c7  { background: linear-gradient(135deg,#c8941a,#8c600a); }
+  .c8  { background: linear-gradient(135deg,#c0392b,#8c1a0e); }
+  .c9  { background: linear-gradient(135deg,#7b4fa0,#4e2870); }
+  .c10 { background: linear-gradient(135deg,#2eada6,#1a6e6a); }
+
+  .con1  { background: linear-gradient(to bottom,#5aaed4,#d8eef9); }
+  .con2  { background: linear-gradient(to bottom,#78c048,#c8e6c8); }
+  .con3  { background: linear-gradient(to bottom,#90c060,#d8f0b8); }
+  .con4  { background: linear-gradient(to bottom,#c89050,#f5e8cc); }
+  .con5  { background: linear-gradient(to bottom,#70bcd8,#d8eef9); }
+  .con6  { background: linear-gradient(to bottom,#50aa68,#c8e6c8); }
+  .con7  { background: linear-gradient(to bottom,#d8a830,#f5e8cc); }
+  .con8  { background: linear-gradient(to bottom,#d05040,#f8d0c8); }
+  .con9  { background: linear-gradient(to bottom,#9068b8,#e8d0f8); }
+  .con10 { background: #e0f0ef; }
+
+  .t1  { color: #0e4477; } .d1  { border-color:#1b6ca8; background:#d8eef9; }
+  .t2  { color: #2d6a0a; } .d2  { border-color:#5aab2a; background:#e4f5d0; }
+  .t3  { color: #4e8a1a; } .d3  { border-color:#7ab648; background: var(--moringa-pale); }
+  .t4  { color: #7a5020; } .d4  { border-color:#b5843a; background:#f5e8cc; }
+  .t5  { color: #1e6080; } .d5  { border-color:#5aabd4; background:#d8f0f8; }
+  .t6  { color: #1e6030; } .d6  { border-color:#3a9a50; background:#d0f0dc; }
+  .t7  { color: #8c600a; } .d7  { border-color:#c8941a; background:#faecd0; }
+  .t8  { color: #8c1a0e; } .d8  { border-color:#c0392b; background:#fad8d4; }
+  .t9  { color: #4e2870; } .d9  { border-color:#7b4fa0; background:#ead4f8; }
+  .t10 { color: #1a6e6a; } .d10 { border-color:#2eada6; background:#d0f0ee; }
+
+  /* ── MORINGA SPOTLIGHT ── */
+  .moringa-spot {
+    background: linear-gradient(135deg, var(--bark) 0%, #1a3a0a 100%);
+    border-radius: 18px;
+    padding: 48px 40px;
+    margin-top: 48px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .moringa-spot::before {
+    content: '🌿';
+    position: absolute;
+    right: 30px; top: 20px;
+    font-size: 7rem;
+    opacity: 0.08;
+    line-height: 1;
+  }
+
+  .moringa-spot h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--moringa);
+    margin-bottom: 8px;
+  }
+
+  .moringa-spot .ms-sub {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+
+  .moringa-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .mg-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(122,182,72,0.25);
+    border-radius: 10px;
+    padding: 18px 16px;
+  }
+
+  .mg-card .mg-icon { font-size: 1.4rem; margin-bottom: 8px; }
+  .mg-card h4 { font-size: 0.88rem; font-weight: 600; color: #c8e888; margin-bottom: 5px; }
+  .mg-card p  { font-size: 0.79rem; color: rgba(255,255,255,0.65); line-height: 1.65; }
+
+  .dosing-box {
+    background: rgba(122,182,72,0.12);
+    border: 1px solid rgba(122,182,72,0.35);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.82);
+    line-height: 1.7;
+  }
+
+  .dosing-box strong { color: var(--moringa); }
+
+  /* ── BIO-FILTER ── */
+  .biofilter-visual {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 640px) {
+    .biofilter-visual { grid-template-columns: 1fr; }
+  }
+
+  .layer-stack {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border: 1px solid rgba(44,31,14,0.1);
+  }
+
+  .layer {
+    padding: 14px 18px;
+    font-size: 0.82rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .layer:last-child { border-bottom: none; }
+  .layer .l-icon { font-size: 1.1rem; flex-shrink: 0; }
+  .layer .l-name { font-weight: 600; font-size: 0.8rem; color: var(--bark); }
+  .layer .l-depth { font-size: 0.7rem; color: var(--text-mid); }
+
+  .l-schmutz { background: linear-gradient(90deg, #d8f0c0, #e8f8d0); }
+  .l-fine    { background: linear-gradient(90deg, #f5e8c8, #f8f0d8); }
+  .l-coarse  { background: linear-gradient(90deg, #e8e0d0, #f0eae0); }
+  .l-gravel  { background: linear-gradient(90deg, #e0d8c8, #e8e0d0); }
+  .l-outlet  { background: linear-gradient(90deg, #d0e8f5, #d8eff8); }
+
+  .bio-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .bf-row {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px 18px;
+    border: 1px solid rgba(44,31,14,0.1);
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--text-mid);
+  }
+
+  .bf-row strong { color: var(--leaf); font-size: 0.88rem; display: block; margin-bottom: 3px; }
+
+  /* ── MAINTENANCE TABLE ── */
+  .tbl-wrap {
+    margin-top: 36px;
+    overflow-x: auto;
+    border-radius: 14px;
+    box-shadow: 0 2px 18px rgba(0,0,0,0.08);
+  }
+
+  table { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.86rem; }
+
+  thead { background: var(--bark); color: #fff; }
+  thead th {
+    padding: 14px 18px;
+    text-align: left;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  tbody tr { border-bottom: 1px solid rgba(44,31,14,0.07); transition: background 0.15s; }
+  tbody tr:hover { background: var(--cream); }
+  tbody td { padding: 12px 18px; vertical-align: top; line-height: 1.5; }
+  tbody td:first-child { font-weight: 600; color: var(--leaf); }
+  tbody td:last-child { color: var(--text-mid); font-size: 0.82rem; }
+
+  .freq {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .f-daily   { background: #fde8c8; color: #8c4800; }
+  .f-weekly  { background: #d0e4fd; color: #0a3a8c; }
+  .f-monthly { background: #d0fde8; color: #0a6040; }
+  .f-yearly  { background: #ead0fd; color: #5a0a8c; }
+  .f-semiyr  { background: #fdd4d0; color: #8c0a08; }
+
+  /* ── ADVANTAGES ── */
+  .adv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 18px;
+    margin-top: 36px;
+  }
+
+  .adv-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 22px 20px;
+    border: 1.5px solid var(--leaf-pale);
+    position: relative;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .adv-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.09); transform: translateY(-2px); }
+  .adv-card .av-ico { font-size: 1.6rem; margin-bottom: 10px; }
+  .adv-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 700; color: var(--leaf); margin-bottom: 6px; }
+  .adv-card p  { font-size: 0.82rem; color: var(--text-mid); line-height: 1.7; }
+
+  /* ── COST ── */
+  .cost-row {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 580px) { .cost-row { grid-template-columns: 1fr; } }
+
+  .cost-card {
+    border-radius: 14px;
+    padding: 30px 28px;
+  }
+
+  .cost-card.install {
+    background: linear-gradient(135deg, var(--wood) 0%, var(--bark) 100%);
+    color: #fff;
+  }
+
+  .cost-card.running {
+    background: linear-gradient(135deg, var(--moringa-pale), #ddf0c8);
+    border: 1.5px solid var(--moringa);
+  }
+
+  .cost-card h3 {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .cost-card.install h3 { color: rgba(255,255,255,0.6); }
+  .cost-card.running h3 { color: var(--leaf); }
+
+  .cost-card .big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .cost-card.install .big { color: var(--moringa); }
+  .cost-card.running .big { color: var(--leaf); }
+
+  .cost-card .sub {
+    font-size: 0.8rem;
+    margin-bottom: 18px;
+  }
+
+  .cost-card.install .sub { color: rgba(255,255,255,0.55); }
+  .cost-card.running .sub { color: var(--text-mid); }
+
+  .cost-card ul { list-style: none; font-size: 0.83rem; line-height: 1.9; }
+  .cost-card.install ul { color: rgba(255,255,255,0.75); }
+  .cost-card.running ul { color: var(--text-mid); }
+
+  .cost-card ul li::before { content: '→ '; font-weight: 700; }
+  .cost-card.install ul li::before { color: var(--moringa); }
+  .cost-card.running ul li::before { color: var(--leaf); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bark);
+    text-align: center;
+    padding: 30px 20px;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.8rem;
+  }
+
+  footer strong { color: var(--moringa); }
+
+  /* ── MISC ── */
+  .info-strip {
+    background: var(--moringa-pale);
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-size: 0.85rem;
+    color: var(--leaf);
+    line-height: 1.7;
+    border-left: 4px solid var(--moringa);
+    margin-top: 24px;
+  }
+
+  .info-strip strong { font-weight: 600; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 50px 20px 72px; }
+    .wrap { padding: 0 18px; }
+    .sec { padding: 48px 0; }
+    .moringa-spot { padding: 32px 22px; }
+    .source-split { grid-template-columns: 1fr; gap: 12px; }
+    .src-or { padding: 8px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="approach-pill">🌿 Approach 3 · Thanichiyam Village · Tamil Nadu</div>
+    <h1>Moringa + Bio-Sand +<br><em>Natural Local Polishing</em></h1>
+    <p class="hero-sub">The most sustainable, zero-external-input water treatment system. Built entirely from village materials — drumstick seeds, rice husk, coconut shells — with SHG women doing every step.</p>
+    <div class="hero-badges">
+      <div class="hbadge"><span>₹80K–1.05L</span>Total Cost</div>
+      <div class="hbadge"><span>10</span>Stages</div>
+      <div class="hbadge"><span>₹1–2K</span>Yearly Running Cost</div>
+      <div class="hbadge"><span>0</span>External Inputs</div>
+    </div>
+  </div>
+</div>
+
+<!-- SOURCES -->
+<div class="wrap">
+  <div class="sec">
+    <div class="sec-label">Step 0 · Water Sources</div>
+    <div class="sec-title">Hybrid Source Strategy</div>
+    <p class="sec-body">Two sources are used depending on the season. A simple valve switches between them. Together they ensure water is available all 12 months — even in Ramanathapuram's harsh 10-month dry season.</p>
+
+    <div class="source-split">
+      <div class="src-card pond">
+        <div class="src-ico">🏞️</div>
+        <h3>Oorani Pond</h3>
+        <p><strong>When:</strong> Monsoon season + post-rain recovery.<br><br>Large community storage pond. May carry silt, algae, mild odour from decaying matter at the bottom. Main source. Benefits greatly from annual desilting by the community, which reduces the organic load entering the treatment system.</p>
+      </div>
+      <div class="src-or"><div class="or-bubble">OR</div></div>
+      <div class="src-card well">
+        <div class="src-ico">🪣</div>
+        <h3>Small Well</h3>
+        <p><strong>When:</strong> Dry season — up to 10 months.<br><br>More stable water chemistry. Lower turbidity than pond. Reliable even in peak summer. TDS ~737 mg/L (within permissible limits). Serves as the backbone water source when the pond runs low or dry.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- FLOW -->
+  <div class="sec">
+    <div class="sec-label">Treatment Flow · 10 Stages</div>
+    <div class="sec-title">Step-by-Step Water Journey</div>
+    <p class="sec-body">From raw source to clean tap, water passes through 10 carefully sequenced stages. Each stage is simple to operate, uses local materials, and requires no electricity or outside expertise.</p>
+
+    <div class="pipeline">
+
+      <!-- 1 -->
+      <div class="pipe-step">
+        <div class="ps-left">
+          <div class="ps-num c1">1</div>
+          <div class="ps-connector con1"></div>
+        </div>
+        <div class="ps-right">
+          <div class="ps-tag t1">Source Intake</div>
+          <div class="ps-title t1">Oorani Pond / Small Well</div>
+          <div class="ps-brief">Raw, untreated water drawn from the seasonal source. Switched by a simple valve between pond and well depending on time of year.</div>
+          <div class="ps-detail d1">
+            Raw water quality: TDS ~737 mg/L, ammonia 1.13 mg/L, moderate turbidity, possible mild odour from pond organics. All addressed in downstream stages. No treatment here — just collection.
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="pipe-step">
+        <div class="ps-left">
+          <div class="ps-num c2">2</div>
+          <div class="ps-connector con2"></div>
+        </div>
+        <div class="ps-right">
+          <div class="ps-tag t2">★ New Step <span class="new-mark">NEW</span></div>
+          <div class="ps-title t2">Moringa Seed Coagulation</div>
+          <div class="ps-brief">Crushed drumstick seeds are stirred into raw water. They attract and clump fine suspended particles, helping them sink to the bottom — a completely natural process with no chemicals.</div>
+          <div class="ps-detail d2">
+            <strong>How it works:</strong> Dried Moringa oleifera seeds are shelled, dried, and crushed into a powder. 1–2 seeds per 10–20 litres of water. Dissolve powder in a small cup of clean water, then stir into the raw water bucket gently for 5 minutes. Let sit 30–60 minutes. Fine silt, clay, and some organic compounds clump together and settle. Pour off the clear top water.<br><br>
+            <strong>What it removes:</strong> turbidity, suspended solids, some bacteria, and some odour-causing organics — naturally, without alum or any chemical.<br><br>
+            <strong>Source:</strong> Moringa trees are extremely common in Tamil Nadu. They can be planted near the treatment site for free, year-round seed supply.
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="pipe-step">
+        <div class="ps-left">
+          <div class="ps-num c3">3</div>
+          <div class="ps-connector con3"></div>
+        </div>
+        <div class="ps-right">
+          <div class="ps-tag t3">Pre-Filtration</div>
+          <div class="ps-title t3">Coarse Mesh Screen</div>
+          <div class="ps-brief">A wire mesh or doubled cloth removes floating debris — leaves, insects, coarse material — before water enters the sedimentation tank.</div>
+          <div class="ps-detail d3">
+            Simple mesh stretched over the inlet pipe or tank opening. Rinsed once a week with water — takes 2 minutes. No replacement needed for years. Prevents clogging of downstream stages and extends the life of the bio-sand filter significantly.
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="pipe-step">
+        <div class="ps-left">
+          <div class="ps-num c4">4</div>
+          <div class="ps-connector con4"></div>
+        </div>
+        <div class="ps-right">
+          <div class="ps-tag t4">Settling</div>
+          <div class="ps-title t4">Sedimentation Tank</div>
+          <div class="ps-brief">Pre-settled water (after Moringa treatment) flows into a covered tank where remaining fine particles sink by gravity over several hours. Cleared top water is drawn off for aeration.</div>
+          <div class="ps-detail d4">
+            Because Moringa coagulation has already clumped most particles, settling in this tank is faster and more complete. A tap at a mid-height draws off clear water; sludge accumulates at the bottom and is removed 1–2 times per year (half a day of work by a small group). Covering the tank prevents re-contamination from dust, insects, or animals.
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="pipe-step">
+        <div class="ps-left">
+          <div class="ps-num c5">5</div>
+          <div class="ps-connector con5"></div>
+        </div>
+        <div class="ps-right">
+          <div class="ps-tag t5">Oxygenation</div>
+          <div class="ps-title t5">Cascade Aeration</div>
+          <div class="ps-brief">Water falls in a stepped cascade over stones or PVC pipes, exposing it to fresh air. Volatile compounds (gases causing bad smell) escape. Oxygen dissolves in, energising the bio-filter ahead.</div>
+          <div class="ps-detail d5">
+            No work required — water flows by gravity. Multiple short drops across stones are better than one long drop. The increase in dissolved oxygen dramatically improves the performance of the biological layer in the next stage. Some iron compounds also oxidise and precipitate here, reducing iron content naturally.
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="pipe-step">
+        <div class="ps-left">
+          <div class="ps-num c6">6</div>
+          <div class="ps-connector con6"></div>
+        </div>
+        <div class="ps-right">
+          <div class="ps-tag t6">Core Treatment <span class="key-mark">HEART</span></div>
+          <div class="ps-title t6">Enhanced Bio-Sand / Slow Sand Filter</div>
+          <div class="ps-brief">The most important stage. A large tank with 60–80 cm of locally sourced fine river sand. Water trickles through slowly, spending 12–24 hours inside. Two mechanisms work together: biology and physics.</div>
+          <div class="ps-detail d6">
+            <strong>Schmutzdecke (biological skin):</strong> A living mat of beneficial microorganisms on the sand surface eats pathogens, converts ammonia (1.13 mg/L → safe levels), and breaks down organics causing taste and smell.<br><br>
+            <strong>Sand bed:</strong> Physically traps remaining fine particles, bacteria, and cysts as water passes through billions of tiny pores.<br><br>
+            <strong>Deeper than standard (60–80 cm vs typical 50 cm):</strong> More contact time = better ammonia conversion and organic removal. Larger tank area = slower flow rate = better performance.<br><br>
+            <strong>Maintenance:</strong> When flow slows, scrape top 1–2 cm of sand with a plate. 15–20 minutes every 1–3 months. Biological layer regrows in 1–2 weeks.
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="pipe-step">
+        <div class="ps-left">
+          <div class="ps-num c7">7</div>
+          <div class="ps-connector con7"></div>
+        </div>
+        <div class="ps-right">
+          <div class="ps-tag t7">Natural Polish</div>
+          <div class="ps-title t7">Local Polishing Layer — Rice Husk Ash / Coconut Charcoal</div>
+          <div class="ps-brief">A thin layer of locally produced material at the base of the bio-filter or in a small separate drum catches any last traces of color, odour, or organic compounds. No commercial carbon needed.</div>
+          <div class="ps-detail d7">
+            <strong>Options (use whichever is easiest to source):</strong>
+            <ul>
+              <li><strong>Rice husk ash</strong> — from village rice mills or home husking. Free or near-free. Natural silica-based mild adsorbent. Replace once a year.</li>
+              <li><strong>Burnt coconut shell charcoal</strong> — made on a village kitchen fire. Mildly adsorbs odour compounds and some organics. Not activated carbon — does not require factories or chemicals to produce.</li>
+              <li><strong>Wood ash</strong> — raises pH slightly (good for this water), mild adsorbent. Very easy to source.</li>
+            </ul>
+            <br>Replacing the polishing layer is as simple as pouring out the old material and pouring in new — once a year, 10 minutes.
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="pipe-step">
+        <div class="ps-left">
+          <div class="ps-num c8">8</div>
+          <div class="ps-connector con8"></div>
+        </div>
+        <div class="ps-right">
+          <div class="ps-tag t8">Disinfection</div>
+          <div class="ps-title t8">Low-Dose Chlorination</div>
+          <div class="ps-brief">One small measured spoon of bleaching powder added to the filtered water weekly. Kills any remaining microorganisms and provides residual protection in stored water.</div>
+          <div class="ps-detail d8">
+            By this stage, the bio-sand filter has removed the vast majority of pathogens. Only a trace dose of chlorine is needed — well below any taste threshold and entirely safe for all ages. The residual chlorine also protects stored water from recontamination as it sits in the tank and travels to taps. Bleaching powder (calcium hypochlorite) is widely available in Tamil Nadu at very low cost.
+          </div>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="pipe-step">
+        <div class="ps-left">
+          <div class="ps-num c9">9</div>
+          <div class="ps-connector con9"></div>
+        </div>
+        <div class="ps-right">
+          <div class="ps-tag t9">Remineralisation</div>
+          <div class="ps-title t9">Calcite / Dolomite Bed</div>
+          <div class="ps-brief">Crushed local limestone (calcite or dolomite) added once a year restores healthy minerals — calcium and magnesium — to the filtered water. Improves taste and balances the water chemistry.</div>
+          <div class="ps-detail d9">
+            After filtration, water can become slightly soft or mildly acidic, which can taste flat and corrode pipes. A small bed of crushed limestone neutralises this naturally. Calcium and magnesium dissolve gently into the passing water, giving it a pleasant, balanced taste familiar to villagers. These stones are commonly found locally or purchased cheaply from limestone quarries in Tamil Nadu. A small topup once a year is all that is needed.
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 -->
+      <div class="pipe-step">
+        <div class="ps-left">
+          <div class="ps-num c10">10</div>
+          <div class="ps-connector con10"></div>
+        </div>
+        <div class="ps-right">
+          <div class="ps-tag t10">Distribution</div>
+          <div class="ps-title t10">Large Covered Storage Tank → Community Taps</div>
+          <div class="ps-brief">Treated water collects in a large covered tank — enough to bridge dry months. Gravity (or a light pump) delivers water to village taps on demand.</div>
+          <div class="ps-detail d10">
+            Tank size is designed to store enough for the longest expected dry gap. Covered lid prevents dust, insects, animal access, and sunlight (which would encourage algae). Chlorine residual from Stage 8 continues protecting stored water. Distribution pipes lead to shared community taps — reducing the burden of individual fetching and ensuring treated water reaches all households equally.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="info-strip">
+      <strong>💡 Peak summer contingency:</strong> If mild odour remains in the hottest months — when pond organics are highest — villagers can do a final boil for drinking water only. This is already a trusted habit in the village and requires no new infrastructure or cost.
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- MORINGA SPOTLIGHT -->
+  <div class="sec">
+    <div class="sec-label">Spotlight · The Key Innovation</div>
+    <div class="sec-title">Why Moringa Seeds Change Everything</div>
+    <p class="sec-body">Moringa oleifera (drumstick tree / murungai) seeds are a proven natural water treatment agent used in rural India for centuries — now validated by modern research for pond and surface water.</p>
+
+    <div class="moringa-spot">
+      <h3>Moringa oleifera — Nature's Coagulant</h3>
+      <div class="ms-sub">Murungai Vithai · Widely grown in Tamil Nadu · Zero cost if planted near site</div>
+
+      <div class="moringa-grid">
+        <div class="mg-card">
+          <div class="mg-icon">🌱</div>
+          <h4>How It Coagulates</h4>
+          <p>Moringa seed proteins carry a positive electrical charge. Fine clay, silt, and organic particles carry negative charges. They attract each other, clump, and sink — just like alum, but entirely natural.</p>
+        </div>
+        <div class="mg-card">
+          <div class="mg-icon">🦠</div>
+          <h4>Antimicrobial Effect</h4>
+          <p>Moringa proteins also bind to and deactivate some bacteria and microorganisms in the raw water, reducing the pathogen load before it even reaches the bio-filter.</p>
+        </div>
+        <div class="mg-card">
+          <div class="mg-icon">👃</div>
+          <h4>Odour Reduction</h4>
+          <p>Some organic compounds causing smell in pond water are adsorbed by Moringa proteins during settling. Water smells noticeably better after even a 30-minute treatment.</p>
+        </div>
+        <div class="mg-card">
+          <div class="mg-icon">🌿</div>
+          <h4>Fully Local Supply</h4>
+          <p>Moringa grows easily in Tamil Nadu's climate. A few trees planted near the treatment site produce seeds year-round at zero cost. No trips to town, no purchasing, no supply chain.</p>
+        </div>
+      </div>
+
+      <div class="dosing-box">
+        <strong>📐 Dosing Guide:</strong> Use <strong>1–2 dried Moringa seeds per 10–20 litres</strong> of raw water. Remove the outer shell, dry the kernel, crush to fine powder. Dissolve powder in a small cup of clean water, then add to the raw water bucket. Stir gently for <strong>5 minutes</strong>, then let settle for <strong>30–60 minutes</strong>. Pour off the clear top water into the mesh screen → sedimentation tank. Adjust dose slightly based on turbidity — cloudier water may need 2 seeds per 10 L.
+      </div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- BIO-FILTER -->
+  <div class="sec">
+    <div class="sec-label">Deep Dive · Stage 6</div>
+    <div class="sec-title">Enhanced Bio-Sand Filter — Layer by Layer</div>
+    <p class="sec-body">The bio-sand filter is the workhorse of the whole system. Bigger and deeper than standard filters, it handles ammonia removal, pathogen elimination, and organic breakdown all at once — using only biology and physics.</p>
+
+    <div class="biofilter-visual">
+      <div class="layer-stack">
+        <div class="layer" style="background:#f0fbe0;">
+          <div class="l-icon">🦠</div>
+          <div>
+            <div class="l-name">Schmutzdecke</div>
+            <div class="l-depth">Top 1–5 cm · Living biological mat</div>
+          </div>
+        </div>
+        <div class="layer l-fine">
+          <div class="l-icon">🏖️</div>
+          <div>
+            <div class="l-name">Fine River Sand</div>
+            <div class="l-depth">60–80 cm · Locally sourced</div>
+          </div>
+        </div>
+        <div class="layer l-coarse">
+          <div class="l-icon">🪨</div>
+          <div>
+            <div class="l-name">Coarse Sand Layer</div>
+            <div class="l-depth">10–15 cm · Transition zone</div>
+          </div>
+        </div>
+        <div class="layer l-gravel">
+          <div class="l-icon">⬤</div>
+          <div>
+            <div class="l-name">Gravel / Pebbles</div>
+            <div class="l-depth">10 cm · Drainage support</div>
+          </div>
+        </div>
+        <div class="layer l-outlet">
+          <div class="l-icon">🚿</div>
+          <div>
+            <div class="l-name">Perforated Outlet Pipe</div>
+            <div class="l-depth">Collects filtered water</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bio-facts">
+        <div class="bf-row">
+          <strong>🦠 Schmutzdecke — The Living Skin</strong>
+          A mat of bacteria, protozoa, diatoms, and algae that grows on the sand surface within 2–4 weeks of operation. It attacks and digests pathogens, converts ammonia through nitrification, and breaks down organic molecules causing taste and odour. The most biologically active zone in the whole system.
+        </div>
+        <div class="bf-row">
+          <strong>⏱️ Residence Time Is Everything</strong>
+          Water is allowed to rest 12–24 hours between batches where possible. More time in contact with the biological layer = dramatically better ammonia conversion and organic breakdown. Pause time costs nothing — only planning is needed.
+        </div>
+        <div class="bf-row">
+          <strong>🔧 Maintenance: Simple Scraping</strong>
+          When flow visibly slows (every 1–3 months), scrape just the top 1–2 cm of clogged sand surface with a flat plate. Discard. The biological layer regrows in 1–2 weeks. Takes 15–20 minutes. No chemicals, no tools, no expertise needed.
+        </div>
+        <div class="bf-row">
+          <strong>🏗️ Construction</strong>
+          Built from local bricks, cement, and river sand — all available near Thanichiyam. Larger tank area means slower, more effective flow rate. A bigger initial investment that eliminates all ongoing carbon purchasing costs forever.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- MAINTENANCE -->
+  <div class="sec">
+    <div class="sec-label">Operations</div>
+    <div class="sec-title">Full Maintenance Schedule</div>
+    <p class="sec-body">Every task is sized for SHG women — no heavy lifting, no technical expertise, no outside help. Responsibilities rotate among the group so no one person is burdened.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>Frequency</th>
+            <th>What to Do</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Moringa seed crushing &amp; dosing</td>
+            <td><span class="freq f-daily">Daily / Batch</span></td>
+            <td>Crush 1–2 seeds per 10–20 L, stir into raw water, wait 30–60 min, pour off clear water</td>
+            <td>5–10 min</td>
+          </tr>
+          <tr>
+            <td>Hand / Treadle Pump</td>
+            <td><span class="freq f-daily">Daily</span></td>
+            <td>Rotate pumping duty among women to fill holding tank</td>
+            <td>10–15 min</td>
+          </tr>
+          <tr>
+            <td>Clean Coarse Mesh Screen</td>
+            <td><span class="freq f-weekly">Weekly</span></td>
+            <td>Rinse mesh with water to remove caught debris</td>
+            <td>2 min</td>
+          </tr>
+          <tr>
+            <td>Add Chlorine / Bleaching Powder</td>
+            <td><span class="freq f-weekly">Weekly</span></td>
+            <td>Add one small measured spoon to filtered water in storage tank</td>
+            <td>5 min</td>
+          </tr>
+          <tr>
+            <td>Scrape Bio-Sand Filter Top</td>
+            <td><span class="freq f-monthly">Every 1–3 Months</span></td>
+            <td>When flow slows, scrape top 1–2 cm of sand with a plate and discard</td>
+            <td>15–20 min</td>
+          </tr>
+          <tr>
+            <td>Replace Polishing Layer</td>
+            <td><span class="freq f-yearly">Once a Year</span></td>
+            <td>Pour out old rice husk ash or coconut charcoal, pour in fresh material</td>
+            <td>10 min</td>
+          </tr>
+          <tr>
+            <td>Add Calcite / Dolomite Stones</td>
+            <td><span class="freq f-yearly">Once a Year</span></td>
+            <td>Pour a small amount of crushed limestone into the remineralisation bed</td>
+            <td>10 min</td>
+          </tr>
+          <tr>
+            <td>Clean Sedimentation Tank</td>
+            <td><span class="freq f-semiyr">1–2× a Year</span></td>
+            <td>Drain tank, remove accumulated silt from bottom, rinse interior</td>
+            <td>Half day</td>
+          </tr>
+          <tr>
+            <td>Pond / Well Desilting</td>
+            <td><span class="freq f-yearly">Once a Year</span></td>
+            <td>Community group removes silt from Oorani pond bottom — reduces organic odour source</td>
+            <td>1 full day (community)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- ADVANTAGES -->
+  <div class="sec">
+    <div class="sec-label">Why This System</div>
+    <div class="sec-title">Advantages for Thanichiyam</div>
+
+    <div class="adv-grid">
+      <div class="adv-card">
+        <div class="av-ico">🌿</div>
+        <h4>Fully Local Materials</h4>
+        <p>Moringa seeds, rice husk ash, coconut charcoal, river sand, local limestone — everything comes from the village or nearby fields. Zero supply chain dependency.</p>
+      </div>
+      <div class="adv-card">
+        <div class="av-ico">💰</div>
+        <h4>Near-Zero Running Cost</h4>
+        <p>After installation, only bleaching powder and occasional calcite cost anything — ₹1,000–2,000 per year total. Everything else is free from village sources.</p>
+      </div>
+      <div class="adv-card">
+        <div class="av-ico">🦠</div>
+        <h4>Ammonia Handled Biologically</h4>
+        <p>The 1.13 mg/L ammonia in source water is removed by nitrifying bacteria in the schmutzdecke — no chemicals, no equipment, no ongoing cost.</p>
+      </div>
+      <div class="adv-card">
+        <div class="av-ico">💪</div>
+        <h4>SHG-Operable, Every Step</h4>
+        <p>All tasks are under 20 minutes. No heavy lifting. No technical skill required. Rotated among women. No reliance on external technicians or contractors.</p>
+      </div>
+      <div class="adv-card">
+        <div class="av-ico">🌧️</div>
+        <h4>12-Month Reliability</h4>
+        <p>Dual sources — pond for monsoon, well for dry — mean no season creates a water crisis. Large storage bridges any remaining gaps.</p>
+      </div>
+      <div class="adv-card">
+        <div class="av-ico">🏺</div>
+        <h4>Builds on Village Practice</h4>
+        <p>Moringa + cloth/sand filtration has been used in Indian villages for centuries. This system formalises and enhances traditional knowledge, making it easier to sustain culturally.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- COST -->
+  <div class="sec">
+    <div class="sec-label">Economics</div>
+    <div class="sec-title">Cost Breakdown</div>
+    <p class="sec-body">This is the lowest-cost approach of the three options — mainly because the Moringa pre-treatment reduces turbidity early, lightening the load on every downstream stage and extending their life.</p>
+
+    <div class="cost-row">
+      <div class="cost-card install">
+        <h3>One-Time Installation</h3>
+        <div class="big">₹80K</div>
+        <div class="sub">to ₹1,05,000 total</div>
+        <ul>
+          <li>Hand / treadle pump + piping</li>
+          <li>Coarse mesh + sedimentation tank</li>
+          <li>Aeration cascade structure</li>
+          <li>Enhanced bio-sand filter (brick + sand)</li>
+          <li>Natural polishing drum</li>
+          <li>Chlorination dosing setup</li>
+          <li>Calcite remineralisation bed</li>
+          <li>Large covered storage tank</li>
+          <li>Community tap distribution piping</li>
+        </ul>
+      </div>
+      <div class="cost-card running">
+        <h3>Annual Running Cost</h3>
+        <div class="big">₹1–2K</div>
+        <div class="sub">per year — almost nothing</div>
+        <ul>
+          <li>Bleaching powder (chlorine) — main cost</li>
+          <li>Occasional calcite stones topup</li>
+          <li>Rice husk ash / coconut charcoal — free</li>
+          <li>Moringa seeds — free (own trees)</li>
+          <li>Sand scraping — no cost</li>
+          <li>Community desilting — no cash cost</li>
+        </ul>
+        <div style="margin-top:18px;font-size:0.8rem;color:var(--text-mid);line-height:1.7;">
+          Compared to systems using commercial activated carbon (GAC), this saves approximately ₹3,000–6,000 per replacement cycle and eliminates all supply chain trips to Madurai.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Approach 3 — Moringa + Bio-Sand + Natural Local Polishing</strong><br>
+  Thanichiyam Village Water System · Ramanathapuram, Tamil Nadu · Designed for full SHG self-management
+</footer>
+
+</body>
+</html>
